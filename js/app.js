@@ -754,6 +754,11 @@ function openLesson(id) {
   const lesson = getLessons().find((l) => l.id === id);
   if (!lesson) return;
 
+  // JavaScript Lesson 1: show a welcome message only in the browser DevTools Console.
+  if (currentLang === "js" && lesson.id === 1) {
+    console.log("はじめまして！これはコードから書いています");
+  }
+
   $$(".view").forEach((v) => v.classList.add("hidden"));
   $("#lesson-detail-view").classList.remove("hidden");
 

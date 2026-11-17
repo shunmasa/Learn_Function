@@ -33,9 +33,9 @@ const LESSONS_JS = [
     id: 2,
     title: "【レクチャー】出力（console.log）",
     description: "結果を表示する",
-    content: "<p>プログラムが正しく動いているか確認するには、<strong>出力</strong>が必要です。</p>\n<p>ブラウザやこの学習サイトでは <code>console.log()</code> が一番よく使われます（W3Schools: JS Output）。「コンソールに値を書き出す」命令です。</p>\n<h3>基本の使い方</h3>\n<pre>console.log(\"Hello World\");  // 文字列\nconsole.log(3 + 4);            // 計算結果 7\nconsole.log(\"合計\", 10);       // 複数の値を並べて出せる</pre>\n<p>このサイトでは、エディターに書くと <strong>Console</strong> に結果が出ます（入力中も自動更新）。「判定」ボタンはテスト用です。</p>\n<div class=\"bad-example\">\n<strong>よくある間違い</strong>\n<pre>console.log Hello;   // 括弧がない\nconsole.log(Hello);  // 引用符がない → 変数を探しにいく</pre>\n<p>文字列は必ず引用符で囲み、命令のあとに () が必要です。</p>\n</div>\n<h3>なぜ log するのか</h3>\n<ul>\n<li>変数に今何が入っているか確認する</li>\n<li>計算の途中経過を見る</li>\n<li>どこまで正しく動いているか切り分ける（デバッグ）</li>\n</ul>\n<div class=\"challenge-box\"><strong>問1</strong> \"JS\" を log<br><strong>問2</strong> 2+3 の結果を log</div>",
-    starterCode: "// 問1\n\n// 問2\n",
-    solution: "console.log(\"JS\");\nconsole.log(2 + 3);\n",
+    content: "<p>プログラムが正しく動いているか確認するには、<strong>出力</strong>が必要です。</p>\n<p>ブラウザやこの学習サイトでは <code>console.log()</code> が一番よく使われます（W3Schools: JS Output）。「コンソールに値を書き出す」命令です。</p>\n<h3>基本の使い方</h3>\n<pre>console.log(\"Hello World\");  // 文字列\nconsole.log(3 + 4);            // 計算結果 7\nconsole.log(\"合計\", 10);       // 複数の値を並べて出せる</pre>\n<p>このサイトでは、エディターに書くと <strong>Console</strong> に結果が出ます（入力中も自動更新）。「判定」ボタンはテスト用です。</p>\n<div class=\"bad-example\">\n<strong>よくある間違い</strong>\n<pre>console.log Hello;   // 括弧がない\nconsole.log(Hello);  // 引用符がない → 変数を探しにいく</pre>\n<p>文字列は必ず引用符で囲み、命令のあとに () が必要です。</p>\n</div>\n<h3>なぜ log するのか</h3>\n<ul>\n<li>変数に今何が入っているか確認する</li>\n<li>計算の途中経過を見る</li>\n<li>どこまで正しく動いているか切り分ける（デバッグ）</li>\n</ul>\n<div class=\"challenge-box\"><strong>問1</strong> \"JS\" を log<br><strong>問2</strong> 2+3 の結果を log<br><strong>問3</strong> <code>console.log(\"合計\", 5);</code> を書く</div>",
+    starterCode: "// 問1\n\n// 問2\n\n// 問3\n",
+    solution: "console.log(\"JS\");\nconsole.log(2 + 3);\nconsole.log(\"合計\", 5);\n",
     explanation: "<p><strong>解説</strong></p><p>Console タブで確認してください。</p>",
     tests: [
       {
@@ -59,70 +59,285 @@ const LESSONS_JS = [
           console.log = o;
           return ok;
         }
+      },
+      {
+        description: "問3: 合計 と 5 を一緒に出力",
+        run: function(code) {
+          var ok = false;
+          var o = console.log;
+          console.log = function () {
+            if (String(arguments[0]) === "合計" && arguments[1] === 5) ok = true;
+          };
+          try { new Function(code)(); } catch (e) {}
+          console.log = o;
+          return ok;
+        }
       }
     ],
-    hints: ["console.log(\"JS\");", "console.log(2 + 3);"]
+    hints: ["console.log(\"JS\");", "console.log(2 + 3);", "console.log(\"合計\", 5);"]
   },
   {
     id: 3,
     displayNumber: "3-1",
     title: "【レクチャー】変数（Variables）",
-    description: "変数とは — データを入れる「箱」",
+    description: "変数の値を console.log で表示しよう",
     content: `
       <div class="challenge-box">
-        <strong>問1</strong> <code>const greeting = "Hello"</code> を宣言して <code>console.log(greeting)</code><br>
-        <strong>問2</strong> <code>console.log(greeting)</code> と <code>console.log("greeting")</code> の結果の違いを確認
+        <strong>問1</strong> すでにある <code>greeting</code> を <code>console.log()</code> で表示する<br>
+        <strong>問2</strong> すでにある <code>message</code> を <code>console.log()</code> で表示する<br>
+        <strong>問3</strong> <code>name</code> の中に好きな名前を入れて、<code>console.log()</code> で表示する
       </div>
 
       <section class="js-study-card js-study-card-blue">
         <div class="js-study-kicker">VARIABLES</div>
         <h3>変数とは — データを入れる「箱」</h3>
-        <p>変数は、データを入れておく「箱」に名前を付けたものです。あとから、その名前で値を取り出して使えます。</p>
+        <p>変数は、データを入れておく「箱」に名前を付けたものです。今回は変数の宣言はすでに書いてあります。変数名を <code>console.log()</code> に入れて、中の値を表示してみましょう。</p>
         <pre><code>const message = "Hello";
 console.log(message);   // Hello</code></pre>
       </section>
 
       <section class="js-study-card">
-        <h3>宣言と代入</h3>
-        <div class="js-definition-grid">
-          <div><strong>宣言</strong><p>箱を作って名前を付けること</p><code>const message</code></div>
-          <div><strong>代入</strong><p>箱に値を入れること</p><code>= "Hello"</code></div>
-        </div>
+        <h3>変数名を書くと、中の値が表示される</h3>
+        <pre><code>const greeting = "Hello";
+console.log(greeting);  // Hello</code></pre>
+        <p><code>console.log(greeting)</code> のように、引用符なしで変数名を書くと、その変数に入っている値が表示されます。</p>
       </section>
 
       <section class="js-study-card">
-        <h3>変数名のルール</h3>
-        <ol class="js-rule-list">
-          <li>英字・数字・<code>_</code>・<code>$</code> が使える。数字から始めるのはNG。</li>
-          <li>大文字と小文字は区別される。<code>name</code> と <code>Name</code> は別物。</li>
-          <li>意味が分かる名前にする。<code>x</code> より <code>price</code> の方が分かりやすい。</li>
-        </ol>
+        <h3>問3は好きな名前でOK</h3>
+        <p><code>name</code> の <code>""</code> の中に、自分の好きな名前を入れてください。</p>
+        <pre><code>const name = "Masa";
+console.log(name);</code></pre>
+        <p>名前は <strong>Masa以外でもOK</strong> です。空欄でなければ合格できます。</p>
       </section>
 
-      <aside class="js-note js-note-info"><strong>宣言のキーワードは3種類</strong><p><code>var</code>、<code>let</code>、<code>const</code> の3つがあります。次のレッスンで、まず「スコープ」を学びます。</p></aside>
-      <aside class="js-summary"><strong>まとめ</strong><span>変数 = 名前付きの箱。使う前に必ず宣言する。</span></aside>
+      <aside class="js-summary">
+        <strong>まとめ</strong>
+        <span><code>console.log(変数名)</code> と書くと、変数に入っている値を表示できる。</span>
+      </aside>
     `,
     starterCode: `// 問1
 const greeting = "Hello";
-console.log(greeting);
+console.log();
 
 // 問2
-console.log("greeting");
+const message = "こんにちは、今日は晴れてます";
+console.log();
+
+// 問3："" の中に好きな名前を入れる
+const name = "";
+console.log();
 `,
     solution: `const greeting = "Hello";
 console.log(greeting);
-console.log("greeting");`,
-    explanation: `<p><strong>解説:</strong> <code>greeting</code> は変数の中身を読みます。<code>"greeting"</code> は引用符で囲まれているので、ただの文字列です。</p>`,
+
+const message = "こんにちは、今日は晴れてます";
+console.log(message);
+
+const name = "Masa";
+console.log(name);`,
+    explanation: `<p><strong>解説:</strong> <code>console.log(greeting)</code> のように変数名を入れると、その変数の値が表示されます。問3の名前は好きな名前でOKです。</p>`,
     tests: [
-      { description: "問1: greeting に Hello が入っている", run: function(code) { try { var fn = new Function(code + "; return greeting;"); return fn() === "Hello"; } catch (e) { return false; } } },
-      { description: "問2: Hello と greeting の両方を出力", run: function(code) { var values=[]; var old=console.log; console.log=function(v){values.push(String(v));}; try{new Function(code)();}catch(e){} console.log=old; return values.indexOf("Hello")!==-1 && values.indexOf("greeting")!==-1; } }
+      {
+        description: "問1: greeting の値 Hello を表示",
+        run: function(code) {
+          var values = [];
+          var old = console.log;
+          console.log = function(v) { values.push(String(v)); };
+          try { new Function(code)(); } catch (e) {}
+          console.log = old;
+          return values.indexOf("Hello") !== -1;
+        }
+      },
+      {
+        description: "問2: message の文章を表示",
+        run: function(code) {
+          var values = [];
+          var old = console.log;
+          console.log = function(v) { values.push(String(v)); };
+          try { new Function(code)(); } catch (e) {}
+          console.log = old;
+          return values.indexOf("こんにちは、今日は晴れてます") !== -1;
+        }
+      },
+      {
+        description: "問3: name に好きな名前を入れて表示",
+        run: function(code) {
+          try {
+            var fn = new Function(code + '; return typeof name === "string" ? name.trim() : "";');
+            var chosenName = fn();
+            if (!chosenName) return false;
+
+            var values = [];
+            var old = console.log;
+            console.log = function(v) { values.push(String(v)); };
+            try { new Function(code)(); } catch (e) {}
+            console.log = old;
+            return values.indexOf(chosenName) !== -1;
+          } catch (e) {
+            return false;
+          }
+        }
+      }
     ],
-    hints: [`const greeting = "Hello";`, `console.log(greeting); は中身、console.log("greeting"); は文字そのもの`]
+    hints: [
+      "問1は console.log(greeting);",
+      "問2は console.log(message);",
+      "問3は name の空欄に好きな名前を入れて console.log(name);"
+    ]
+  },
+
+  {
+    id: 202,
+    displayNumber: "3-2",
+    title: "【レクチャー】typeof と文字列のつなぎ方",
+    description: "typeof・${ }・+ を使う",
+    content: `
+      <div class="challenge-box">
+        <strong>問1</strong> <code>typeof studentName</code> を使って、<code>studentName</code> の型を表示する<br>
+        <strong>問2</strong> バッククォートと <code>\${ }</code> を使って「私の名前は〇〇です」と表示する<br>
+        <strong>問3</strong> バッククォートと <code>\${ }</code> を使って「好きな食べ物は〇〇です」と表示する<br>
+        <strong>問4</strong> <code>+</code> を使って「好きな色は〇〇です」と表示する
+      </div>
+
+      <section class="js-study-card js-study-card-blue">
+        <div class="js-study-kicker">TYPEOF</div>
+        <h3>typeof — 値の「型」を調べる</h3>
+        <p><code>typeof</code> を使うと、変数に入っている値の種類を確認できます。</p>
+        <pre><code>const city = "つくば";
+console.log(typeof city); // string</code></pre>
+        <p>文字は <code>string</code>、数字は <code>number</code> と表示されます。</p>
+      </section>
+
+      <section class="js-study-card">
+        <div class="js-study-kicker">TEMPLATE LITERAL</div>
+        <h3>方法1：バッククォートと \${ }</h3>
+        <p>バッククォート <code>\` \`</code> で文章を囲み、<code>\${変数名}</code> と書くと、変数の値を文章の中に入れられます。</p>
+        <pre><code>const animal = "ねこ";
+console.log(\`好きな動物は\${animal}です\`);</code></pre>
+      </section>
+
+      <section class="js-study-card">
+        <div class="js-study-kicker">CONCATENATION</div>
+        <h3>方法2：+ で文字をつなぐ</h3>
+        <p><code>+</code> を使って、文字列と変数を順番につなぐこともできます。</p>
+        <pre><code>const animal = "ねこ";
+console.log("好きな動物は" + animal + "です");</code></pre>
+        <p>どちらも同じように「好きな動物はねこです」と表示されます。</p>
+      </section>
+
+      <section class="js-study-card">
+        <h3>例題</h3>
+        <p>例題では「場所」と「気温」を使います。実際の問題では別の変数を使います。</p>
+        <pre><code>const city = "つくば";
+const temperature = 18;
+
+console.log(typeof city);
+console.log(\`私は\${city}に住んでいます\`);
+console.log("今日の気温は" + temperature + "度です");</code></pre>
+      </section>
+
+      <aside class="js-summary">
+        <strong>まとめ</strong>
+        <span><code>typeof</code> は型を調べる。文章に変数を入れる方法は <code>\${ }</code> と <code>+</code> の2つ。</span>
+      </aside>
+    `,
+    starterCode: `const studentName = "";
+const favoriteFood = "カレー";
+const favoriteColor = "青";
+
+// 問1：studentName の型を表示する
+
+// 問2：studentName に好きな名前を入れて、バッククォートで「私の名前は〇〇です」と表示する
+
+// 問3：バッククォートで「好きな食べ物はカレーです」と表示する
+
+// 問4：+ を使って「好きな色は青です」と表示する
+`,
+    solution: `const studentName = "Hanako";
+const favoriteFood = "カレー";
+const favoriteColor = "青";
+
+console.log(typeof studentName);
+console.log(\`私の名前は\${studentName}です\`);
+console.log(\`好きな食べ物は\${favoriteFood}です\`);
+console.log("好きな色は" + favoriteColor + "です");`,
+    explanation: `<p><strong>解説:</strong> <code>typeof</code> で型を確認できます。文章に変数を入れるときは、バッククォートの <code>\${変数名}</code> を使う方法と、<code>+</code> で文字列と変数をつなぐ方法があります。</p>`,
+    tests: [
+      {
+        description: "問1: typeof studentName を使って string を表示",
+        run: function(code) {
+          if (!/console\.log\s*\(\s*typeof\s+studentName\s*\)/.test(code)) return false;
+          var values = [];
+          var old = console.log;
+          console.log = function() { values.push(Array.from(arguments).join(" ")); };
+          try { new Function(code)(); } catch (e) {}
+          console.log = old;
+          return values.includes("string");
+        }
+      },
+      {
+        description: "問2: 好きな名前を入れて ${studentName} で文章に表示",
+        run: function(code) {
+          if (!/`[^`]*\$\{\s*studentName\s*\}[^`]*`/.test(code)) return false;
+
+          var studentNameValue = "";
+          var quietLog = console.log;
+          console.log = function() {};
+          try {
+            studentNameValue = new Function(code + "; return studentName;")();
+          } catch (e) {
+            console.log = quietLog;
+            return false;
+          }
+          console.log = quietLog;
+
+          if (typeof studentNameValue !== "string" || !studentNameValue.trim()) return false;
+
+          var values = [];
+          var old = console.log;
+          console.log = function() { values.push(Array.from(arguments).join(" ")); };
+          try { new Function(code)(); } catch (e) {}
+          console.log = old;
+          return values.includes("私の名前は" + studentNameValue + "です");
+        }
+      },
+      {
+        description: "問3: ${favoriteFood} を使って好きな食べ物を表示",
+        run: function(code) {
+          if (!/`[^`]*\$\{\s*favoriteFood\s*\}[^`]*`/.test(code)) return false;
+          var values = [];
+          var old = console.log;
+          console.log = function() { values.push(Array.from(arguments).join(" ")); };
+          try { new Function(code)(); } catch (e) {}
+          console.log = old;
+          return values.includes("好きな食べ物はカレーです");
+        }
+      },
+      {
+        description: "問4: + を使って好きな色を表示",
+        run: function(code) {
+          if (!/["']好きな色は["']\s*\+\s*favoriteColor\s*\+\s*["']です["']/.test(code)) return false;
+          var values = [];
+          var old = console.log;
+          console.log = function() { values.push(Array.from(arguments).join(" ")); };
+          try { new Function(code)(); } catch (e) {}
+          console.log = old;
+          return values.includes("好きな色は青です");
+        }
+      }
+    ],
+    hints: [
+      "studentName の引用符の中には好きな名前を入れてOK",
+      "型は console.log(typeof studentName);",
+      "バッククォートでは ${studentName} のように書く",
+      "+ の場合は \"好きな色は\" + favoriteColor + \"です\" の形"
+    ]
   },
 
   {
     id: 301,
-    displayNumber: "3-2",
+    displayNumber: "3-3",
     title: "【レクチャー】変数（Variables）",
     description: "スコープ — 変数が「見える範囲」",
     content: `
@@ -161,9 +376,6 @@ test();
 }
 // console.log(inner); // ReferenceError</code></pre></aside>
 
-      <section class="js-study-card"><h3>なぜ大事？</h3><ul class="js-rule-list"><li>範囲が狭いほど、意図しない場所から変更される事故が減る。</li><li>同じ名前を別の場所で使っても、ぶつかりにくい。</li></ul></section>
-
-      <aside class="js-note js-note-warning"><strong>エラーを確認するとき</strong><p>外側の <code>console.log(a)</code> を一度だけコメント解除して実行するとReferenceErrorを確認できます。<strong>「実行して判定」の前にはコメントへ戻してください。</strong></p></aside>
       <aside class="js-summary"><strong>まとめ</strong><span>ブロックスコープの変数は、宣言した <code>{ }</code> の内側で使う。</span></aside>
     `,
     starterCode: `function test() {
@@ -194,7 +406,7 @@ test();
 
   {
     id: 302,
-    displayNumber: "3-3",
+    displayNumber: "3-4",
     title: "【レクチャー】変数（Variables）",
     description: "var — 古い宣言方法（使わない理由を知る）",
     content: `
@@ -238,7 +450,7 @@ console.log(x);`,
 
   {
     id: 303,
-    displayNumber: "3-4",
+    displayNumber: "3-5",
     title: "【レクチャー】変数（Variables）",
     description: "let — あとから変えられる変数",
     content: `
@@ -288,7 +500,7 @@ if (true) {
 
   {
     id: 304,
-    displayNumber: "3-5",
+    displayNumber: "3-6",
     title: "【レクチャー】変数（Variables）",
     description: "const — 基本はこれ",
     content: `
@@ -335,7 +547,7 @@ console.log(appName);
       <section class="js-study-card js-study-card-blue">
         <div class="js-study-kicker">PROJECT 1</div>
         <h3>買い物レシートを作ろう</h3>
-        <p><strong>使うもの:</strong> <code>const</code>、<code>let</code>（Lesson 3-1・3-4・3-5）</p>
+        <p><strong>使うもの:</strong> <code>const</code>、<code>let</code>（Lesson 3-1・3-5・3-6）</p>
         <p><strong>ゴール:</strong> ノートの値段と個数から、合計金額を出します。</p>
       </section>
 
@@ -430,7 +642,7 @@ console.log(price * qty);`,
       <section class="js-study-card js-study-card-blue">
         <div class="js-study-kicker">PROJECT 2</div>
         <h3>ゲームのスコアを作ろう</h3>
-        <p><strong>使うもの:</strong> <code>const</code>、<code>let</code>（Lesson 3-1・3-4・3-5）</p>
+        <p><strong>使うもの:</strong> <code>const</code>、<code>let</code>（Lesson 3-1・3-5・3-6）</p>
         <p><strong>ゴール:</strong> スコアを2回増やして、プレイヤー名と最後のスコアを表示します。</p>
       </section>
 
