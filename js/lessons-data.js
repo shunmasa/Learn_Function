@@ -190,13 +190,13 @@ console.log(name);`,
   {
     id: 202,
     displayNumber: "3-2",
-    title: "【レクチャー】typeof と文字列のつなぎ方",
-    description: "typeof・${ }・+ を使う",
+    title: "【レクチャー】typeof と + で文字列をつなごう",
+    description: "typeof・+ を使う",
     content: `
       <div class="challenge-box">
         <strong>問1</strong> <code>typeof studentName</code> を使って、<code>studentName</code> の型を表示する<br>
-        <strong>問2</strong> バッククォートと <code>\${ }</code> を使って「私の名前は〇〇です」と表示する<br>
-        <strong>問3</strong> バッククォートと <code>\${ }</code> を使って「好きな食べ物は〇〇です」と表示する<br>
+        <strong>問2</strong> <code>+</code> を使って「私の名前は〇〇です」と表示する<br>
+        <strong>問3</strong> <code>+</code> を使って「好きな食べ物は〇〇です」と表示する<br>
         <strong>問4</strong> <code>+</code> を使って「好きな色は〇〇です」と表示する
       </div>
 
@@ -210,20 +210,12 @@ console.log(typeof city); // string</code></pre>
       </section>
 
       <section class="js-study-card">
-        <div class="js-study-kicker">TEMPLATE LITERAL</div>
-        <h3>方法1：バッククォートと \${ }</h3>
-        <p>バッククォート <code>\` \`</code> で文章を囲み、<code>\${変数名}</code> と書くと、変数の値を文章の中に入れられます。</p>
-        <pre><code>const animal = "ねこ";
-console.log(\`好きな動物は\${animal}です\`);</code></pre>
-      </section>
-
-      <section class="js-study-card">
         <div class="js-study-kicker">CONCATENATION</div>
-        <h3>方法2：+ で文字をつなぐ</h3>
-        <p><code>+</code> を使って、文字列と変数を順番につなぐこともできます。</p>
+        <h3>+ で文字列と変数をつなぐ</h3>
+        <p><code>+</code> を使うと、文字と変数の値を順番につなげて1つの文章にできます。</p>
         <pre><code>const animal = "ねこ";
 console.log("好きな動物は" + animal + "です");</code></pre>
-        <p>どちらも同じように「好きな動物はねこです」と表示されます。</p>
+        <p>出力は「好きな動物はねこです」になります。</p>
       </section>
 
       <section class="js-study-card">
@@ -233,13 +225,13 @@ console.log("好きな動物は" + animal + "です");</code></pre>
 const temperature = 18;
 
 console.log(typeof city);
-console.log(\`私は\${city}に住んでいます\`);
+console.log("私は" + city + "に住んでいます");
 console.log("今日の気温は" + temperature + "度です");</code></pre>
       </section>
 
       <aside class="js-summary">
         <strong>まとめ</strong>
-        <span><code>typeof</code> は型を調べる。文章に変数を入れる方法は <code>\${ }</code> と <code>+</code> の2つ。</span>
+        <span><code>typeof</code> は型を調べる。文章の中に変数の値を入れるときは <code>+</code> でつなぐ。</span>
       </aside>
     `,
     starterCode: `const studentName = "";
@@ -248,21 +240,21 @@ const favoriteColor = "青";
 
 // 問1：studentName の型を表示する
 
-// 問2：studentName に好きな名前を入れて、バッククォートで「私の名前は〇〇です」と表示する
+// 問2：studentName に好きな名前を入れて「私の名前は〇〇です」と表示する
 
-// 問3：バッククォートで「好きな食べ物はカレーです」と表示する
+// 問3：「好きな食べ物はカレーです」と表示する
 
-// 問4：+ を使って「好きな色は青です」と表示する
+// 問4：「好きな色は青です」と表示する
 `,
     solution: `const studentName = "Hanako";
 const favoriteFood = "カレー";
 const favoriteColor = "青";
 
 console.log(typeof studentName);
-console.log(\`私の名前は\${studentName}です\`);
-console.log(\`好きな食べ物は\${favoriteFood}です\`);
+console.log("私の名前は" + studentName + "です");
+console.log("好きな食べ物は" + favoriteFood + "です");
 console.log("好きな色は" + favoriteColor + "です");`,
-    explanation: `<p><strong>解説:</strong> <code>typeof</code> で型を確認できます。文章に変数を入れるときは、バッククォートの <code>\${変数名}</code> を使う方法と、<code>+</code> で文字列と変数をつなぐ方法があります。</p>`,
+    explanation: `<p><strong>解説:</strong> <code>typeof</code> で型を確認できます。文章に変数の値を入れるときは、<code>+</code> で文字列と変数をつなぎます。</p>`,
     tests: [
       {
         description: "問1: typeof studentName を使って string を表示",
@@ -277,9 +269,9 @@ console.log("好きな色は" + favoriteColor + "です");`,
         }
       },
       {
-        description: "問2: 好きな名前を入れて ${studentName} で文章に表示",
+        description: "問2: 好きな名前を入れて + で文章に表示",
         run: function(code) {
-          if (!/`[^`]*\$\{\s*studentName\s*\}[^`]*`/.test(code)) return false;
+          if (!/["']私の名前は["']\s*\+\s*studentName\s*\+\s*["']です["']/.test(code)) return false;
 
           var studentNameValue = "";
           var quietLog = console.log;
@@ -303,9 +295,9 @@ console.log("好きな色は" + favoriteColor + "です");`,
         }
       },
       {
-        description: "問3: ${favoriteFood} を使って好きな食べ物を表示",
+        description: "問3: + を使って好きな食べ物を表示",
         run: function(code) {
-          if (!/`[^`]*\$\{\s*favoriteFood\s*\}[^`]*`/.test(code)) return false;
+          if (!/["']好きな食べ物は["']\s*\+\s*favoriteFood\s*\+\s*["']です["']/.test(code)) return false;
           var values = [];
           var old = console.log;
           console.log = function() { values.push(Array.from(arguments).join(" ")); };
@@ -330,8 +322,208 @@ console.log("好きな色は" + favoriteColor + "です");`,
     hints: [
       "studentName の引用符の中には好きな名前を入れてOK",
       "型は console.log(typeof studentName);",
-      "バッククォートでは ${studentName} のように書く",
-      "+ の場合は \"好きな色は\" + favoriteColor + \"です\" の形"
+      "+ でつなぐときは \"私の名前は\" + studentName + \"です\" の形",
+      "favoriteFood と favoriteColor も同じように + でつなぐ"
+    ]
+  },
+
+  {
+    id: 305,
+    title: "PROJECT 1　かんたん買い物レシートを作ろう",
+    description: "const と + を使って商品名と値段を表示する",
+    content: `
+      <div class="challenge-box">
+        <strong>1.</strong> <code>item</code> に <code>"ノート"</code> を入れる（<code>const</code>）<br>
+        <strong>2.</strong> <code>price</code> に <code>100</code> を入れる（<code>const</code>）<br>
+        <strong>3.</strong> <code>+</code> を使って「商品：ノート」「値段：100円」をそれぞれ <code>console.log()</code> する
+      </div>
+
+      <section class="js-study-card js-study-card-blue">
+        <div class="js-study-kicker">PROJECT 1</div>
+        <h3>かんたん買い物レシートを作ろう</h3>
+        <p><strong>使うもの:</strong> <code>const</code>、<code>console.log()</code>、<code>+</code></p>
+        <p><strong>ゴール:</strong> 商品名と値段を変数に入れて、文章として表示します。</p>
+      </section>
+
+      <section class="js-study-card">
+        <h3>見本：えんぴつの場合</h3>
+        <p>見本は「えんぴつ・50円」です。実際の問題とは内容が違います。</p>
+        <pre><code>const item = "えんぴつ";
+const price = 50;
+
+console.log("商品：" + item);
+console.log("値段：" + price + "円");</code></pre>
+        <p>出力は <code>商品：えんぴつ</code> と <code>値段：50円</code> です。</p>
+      </section>
+
+      <aside class="js-note js-note-good">
+        <strong>ポイント</strong>
+        <p>今回は値を途中で変えません。だから <code>let</code> は使いません。</p>
+      </aside>
+
+      <aside class="js-summary">
+        <strong>PROJECT GOAL</strong>
+        <span><code>const</code> で2つの変数を作り、<code>+</code> でつないで表示できればクリアです。</span>
+      </aside>
+    `,
+    starterCode: `// 1. item に "ノート" を入れる（const）
+
+// 2. price に 100 を入れる（const）
+
+// 3. + を使って2行表示する
+`,
+    solution: `const item = "ノート";
+const price = 100;
+
+console.log("商品：" + item);
+console.log("値段：" + price + "円");`,
+    explanation: `<p><strong>解説:</strong> 今回は値を変えないので、<code>item</code> と <code>price</code> はどちらも <code>const</code> で作ります。文字と変数は <code>+</code> でつなげられます。</p>`,
+    tests: [
+      {
+        description: "item は const で「ノート」",
+        run: function(code) {
+          return /\bconst\s+item\s*=\s*["']ノート["']\s*;?/.test(code);
+        }
+      },
+      {
+        description: "price は const で 100",
+        run: function(code) {
+          return /\bconst\s+price\s*=\s*100\s*;?/.test(code);
+        }
+      },
+      {
+        description: "+ を使って「商品：ノート」を表示",
+        run: function(code) {
+          if (!/["']商品：["']\s*\+\s*item/.test(code)) return false;
+          var values = [];
+          var old = console.log;
+          console.log = function() { values.push(Array.from(arguments).join(" ")); };
+          try { new Function(code)(); } catch (e) {}
+          console.log = old;
+          return values.indexOf("商品：ノート") !== -1;
+        }
+      },
+      {
+        description: "+ を使って「値段：100円」を表示",
+        run: function(code) {
+          if (!/["']値段：["']\s*\+\s*price\s*\+\s*["']円["']/.test(code)) return false;
+          var values = [];
+          var old = console.log;
+          console.log = function() { values.push(Array.from(arguments).join(" ")); };
+          try { new Function(code)(); } catch (e) {}
+          console.log = old;
+          return values.indexOf("値段：100円") !== -1;
+        }
+      },
+      {
+        description: "let と var を使っていない",
+        run: function(code) {
+          return !/\b(?:let|var)\b/.test(code);
+        }
+      }
+    ],
+    hints: [
+      `const item = "ノート";`,
+      `const price = 100;`,
+      `console.log("商品：" + item);`,
+      `console.log("値段：" + price + "円");`
+    ]
+  },
+
+
+  {
+    id: 306,
+    title: "PROJECT 2　ゲームキャラクターカードを作ろう",
+    description: "const と + を使ってキャラクター情報を表示する",
+    content: `
+      <div class="challenge-box">
+        <strong>1.</strong> <code>character</code> に <code>"勇者"</code> を入れる（<code>const</code>）<br>
+        <strong>2.</strong> <code>hp</code> に <code>100</code> を入れる（<code>const</code>）<br>
+        <strong>3.</strong> <code>+</code> を使って「キャラクター：勇者」「HP：100」をそれぞれ <code>console.log()</code> する
+      </div>
+
+      <section class="js-study-card js-study-card-blue">
+        <div class="js-study-kicker">PROJECT 2</div>
+        <h3>ゲームキャラクターカードを作ろう</h3>
+        <p><strong>使うもの:</strong> <code>const</code>、<code>console.log()</code>、<code>+</code></p>
+        <p><strong>ゴール:</strong> 2つの変数を作って、キャラクター情報を2行で表示します。</p>
+      </section>
+
+      <section class="js-study-card">
+        <h3>見本：ペットカード</h3>
+        <p>見本と本番は、変数名も値も違います。</p>
+        <pre><code>const pet = "ねこ";
+const age = 3;
+
+console.log("ペット：" + pet);
+console.log("年齢：" + age);</code></pre>
+      </section>
+
+      <aside class="js-summary">
+        <strong>PROJECT GOAL</strong>
+        <span><code>const</code> と <code>+</code> を使って、指定された2行を表示できればクリアです。</span>
+      </aside>
+    `,
+    starterCode: `// PROJECT 2
+
+// character に "勇者" を入れる
+
+// hp に 100 を入れる
+
+// 2行表示する
+`,
+    solution: `const character = "勇者";
+const hp = 100;
+
+console.log("キャラクター：" + character);
+console.log("HP：" + hp);`,
+    explanation: `<p><strong>解説:</strong> PROJECT 1と同じように、変わらない値は <code>const</code> で作ります。文字と変数は <code>+</code> でつなげます。</p>`,
+    tests: [
+      {
+        description: "character は const で「勇者」",
+        run: function(code) {
+          return /\bconst\s+character\s*=\s*["']勇者["']\s*;?/.test(code);
+        }
+      },
+      {
+        description: "hp は const で 100",
+        run: function(code) {
+          return /\bconst\s+hp\s*=\s*100\s*;?/.test(code);
+        }
+      },
+      {
+        description: "+ を使って「キャラクター：勇者」を表示",
+        run: function(code) {
+          if (!/["']キャラクター：["']\s*\+\s*character/.test(code)) return false;
+          var values = [];
+          var old = console.log;
+          console.log = function() { values.push(Array.from(arguments).join(" ")); };
+          try { new Function(code)(); } catch (e) {}
+          console.log = old;
+          return values.indexOf("キャラクター：勇者") !== -1;
+        }
+      },
+      {
+        description: "+ を使って「HP：100」を表示",
+        run: function(code) {
+          if (!/["']HP：["']\s*\+\s*hp/.test(code)) return false;
+          var values = [];
+          var old = console.log;
+          console.log = function() { values.push(Array.from(arguments).join(" ")); };
+          try { new Function(code)(); } catch (e) {}
+          console.log = old;
+          return values.indexOf("HP：100") !== -1;
+        }
+      },
+      {
+        description: "let と var を使っていない",
+        run: function(code) {
+          return !/\b(?:let|var)\b/.test(code);
+        }
+      }
+    ],
+    hints: [
+      `文字 + 変数 の形を使います。`
     ]
   },
 
@@ -531,230 +723,6 @@ console.log(appName);
       { description: "問1: appName を出力", run: function(code) { var values=[]; var old=console.log; console.log=function(v){values.push(String(v));}; try{new Function(code)();}catch(e){} console.log=old; return values.indexOf("LearnFP")!==-1; } }
     ],
     hints: [`const appName = "LearnFP";`, "再代入の行はエラー確認後、判定前にコメントへ戻す"]
-  },
-
-  {
-    id: 305,
-    title: "PROJECT 1　買い物レシートを作ろう",
-    description: "const と let を使って合計金額を出す",
-    content: `
-      <div class="challenge-box">
-        <strong>1.</strong> <code>price</code> に <code>100</code> を入れる（変わらないので <code>const</code>）<br>
-        <strong>2.</strong> <code>qty</code> を <code>1</code> で作り、<code>3</code> に変える（変わるので <code>let</code>）<br>
-        <strong>3.</strong> <code>price * qty</code> の答えを <code>console.log()</code> する
-      </div>
-
-      <section class="js-study-card js-study-card-blue">
-        <div class="js-study-kicker">PROJECT 1</div>
-        <h3>買い物レシートを作ろう</h3>
-        <p><strong>使うもの:</strong> <code>const</code>、<code>let</code>（Lesson 3-1・3-5・3-6）</p>
-        <p><strong>ゴール:</strong> ノートの値段と個数から、合計金額を出します。</p>
-      </section>
-
-      <section class="js-study-card">
-        <h3>見本：えんぴつの場合</h3>
-        <p>えんぴつが50円で、2本買う場合です。課題とは数字が違います。</p>
-        <pre><code>const price = 50;
-
-let qty = 1;
-qty = 2;
-
-console.log(price * qty);</code></pre>
-        <p>出力は <code>100</code> です。</p>
-      </section>
-
-      <aside class="js-note js-note-good">
-        <strong>大事なポイント</strong>
-        <p><code>qty = 3;</code> のときは、2回目なので <code>let</code> を付けません。</p>
-      </aside>
-
-      <aside class="js-summary">
-        <strong>PROJECT GOAL</strong>
-        <span><code>const</code> と <code>let</code> を使い分けて、最後に <code>300</code> を出力できればクリアです。</span>
-      </aside>
-    `,
-    starterCode: `// 1. price に 100 を入れる（const）
-
-// 2. qty を 1 で作り、3 に変える（let）
-
-// 3. price * qty を log する
-`,
-    solution: `const price = 100;
-
-let qty = 1;
-qty = 3;
-
-console.log(price * qty);`,
-    explanation: `<p><strong>解説:</strong> 値段の <code>price</code> は変わらないので <code>const</code>、個数の <code>qty</code> は1から3へ変わるので <code>let</code> を使います。<code>100 × 3 = 300</code> です。</p>`,
-    tests: [
-      {
-        description: "price は const で 100",
-        run: function(code) {
-          return /\bconst\s+price\s*=\s*100\s*;?/.test(code);
-        }
-      },
-      {
-        description: "qty は let で 1 から始める",
-        run: function(code) {
-          return /\blet\s+qty\s*=\s*1\s*;?/.test(code);
-        }
-      },
-      {
-        description: "qty を 3 に変更する（2回目に let を付けない）",
-        run: function(code) {
-          const hasAssignment = /(?:^|[;\n]\s*)qty\s*=\s*3\s*;?/m.test(code);
-          const redeclared = /\blet\s+qty\s*=\s*3\b/.test(code) || /\bconst\s+qty\s*=\s*3\b/.test(code) || /\bvar\s+qty\s*=\s*3\b/.test(code);
-          return hasAssignment && !redeclared;
-        }
-      },
-      {
-        description: "price * qty の結果 300 を出力",
-        run: function(code) {
-          var values = [];
-          var old = console.log;
-          console.log = function(v) { values.push(v); };
-          try { new Function(code)(); } catch (e) {}
-          console.log = old;
-          return values.indexOf(300) !== -1;
-        }
-      }
-    ],
-    hints: [
-      `const price = 100;`,
-      `let qty = 1; のあと qty = 3;`,
-      `console.log(price * qty);`
-    ]
-  },
-
-
-  {
-    id: 306,
-    title: "PROJECT 2　ゲームのスコアを作ろう",
-    description: "const と let だけでスコアを2回増やす",
-    content: `
-      <div class="challenge-box">
-        <strong>1.</strong> <code>playerName</code> に <code>"Masa"</code> を入れる（変わらないので <code>const</code>）<br>
-        <strong>2.</strong> <code>score</code> を <code>0</code> で作る（増えるので <code>let</code>）<br>
-        <strong>3.</strong> <code>score = 10</code>、そのあと <code>score = 20</code> に変える<br>
-        <strong>4.</strong> <code>playerName</code> と <code>score</code> を1行ずつ <code>console.log()</code> する
-      </div>
-
-      <section class="js-study-card js-study-card-blue">
-        <div class="js-study-kicker">PROJECT 2</div>
-        <h3>ゲームのスコアを作ろう</h3>
-        <p><strong>使うもの:</strong> <code>const</code>、<code>let</code>（Lesson 3-1・3-5・3-6）</p>
-        <p><strong>ゴール:</strong> スコアを2回増やして、プレイヤー名と最後のスコアを表示します。</p>
-      </section>
-
-      <section class="js-study-card">
-        <h3>見本：ペットのレベルの場合</h3>
-        <p>課題とは変数名と値が違います。</p>
-        <pre><code>const petName = "Pochi";
-
-let level = 1;
-level = 2;
-level = 3;
-
-console.log(petName);
-console.log(level);</code></pre>
-        <p>出力は <code>Pochi</code> と <code>3</code> です。</p>
-      </section>
-
-      <aside class="js-note js-note-good">
-        <strong>大事なポイント</strong>
-        <p>2回目・3回目の代入では <code>let</code> を付けません。<code>score = 10;</code>、<code>score = 20;</code> と書きます。</p>
-      </aside>
-
-      <aside class="js-note js-note-warning">
-        <strong>チャレンジ：const は再代入できる？</strong>
-        <p>完成したあと、下のコメントを一度だけ外して実行してみましょう。</p>
-        <pre><code>// playerName = "Taro";</code></pre>
-        <p><code>TypeError</code> が出ればOKです。確認したら、もう一度コメントに戻してから判定してください。</p>
-      </aside>
-
-      <aside class="js-summary">
-        <strong>PROJECT GOAL</strong>
-        <span><code>Masa</code> と <code>20</code> が1行ずつ出力されればクリアです。</span>
-      </aside>
-    `,
-    starterCode: `// 1. playerName に "Masa" を入れる（const）
-
-// 2. score を 0 で作る（let）
-
-// 3. score を 10、20 の順に変える
-
-// 4. playerName と score を1行ずつ log する
-
-// チャレンジ：完成後に一度だけコメントを外してTypeErrorを確認
-// playerName = "Taro";
-`,
-    solution: `const playerName = "Masa";
-
-let score = 0;
-score = 10;
-score = 20;
-
-console.log(playerName);
-console.log(score);
-
-// playerName = "Taro";`,
-    explanation: `<p><strong>解説:</strong> <code>playerName</code> は変わらないので <code>const</code>、<code>score</code> は0→10→20と変わるので <code>let</code> を使います。最後に入れた値 <code>20</code> が表示されます。</p>`,
-    tests: [
-      {
-        description: "playerName は const で Masa",
-        run: function(code) {
-          return /\bconst\s+playerName\s*=\s*["']Masa["']\s*;?/.test(code);
-        }
-      },
-      {
-        description: "score は let で 0 から始める",
-        run: function(code) {
-          return /\blet\s+score\s*=\s*0\s*;?/.test(code);
-        }
-      },
-      {
-        description: "score を 10 に変更する",
-        run: function(code) {
-          const ok = /(?:^|[;\n]\s*)score\s*=\s*10\s*;?/m.test(code);
-          const redeclared = /\b(?:let|const|var)\s+score\s*=\s*10\b/.test(code);
-          return ok && !redeclared;
-        }
-      },
-      {
-        description: "score を 20 に変更する",
-        run: function(code) {
-          const ok = /(?:^|[;\n]\s*)score\s*=\s*20\s*;?/m.test(code);
-          const redeclared = /\b(?:let|const|var)\s+score\s*=\s*20\b/.test(code);
-          return ok && !redeclared;
-        }
-      },
-      {
-        description: "var を使っていない",
-        run: function(code) {
-          const withoutComments = code
-            .replace(/\/\*[\s\S]*?\*\//g, "")
-            .replace(/\/\/.*$/gm, "");
-          return !/\bvar\b/.test(withoutComments);
-        }
-      },
-      {
-        description: "Masa と 20 を1行ずつ出力",
-        run: function(code) {
-          var values = [];
-          var old = console.log;
-          console.log = function(v) { values.push(v); };
-          try { new Function(code)(); } catch (e) {}
-          console.log = old;
-          return values.length >= 2 && String(values[0]) === "Masa" && values[1] === 20;
-        }
-      }
-    ],
-    hints: [
-      `const playerName = "Masa";`,
-      `let score = 0; のあと score = 10; → score = 20;`,
-      `console.log(playerName); と console.log(score);`,
-      `2回目以降の score に let は付けない`
-    ]
   },
 
   {
