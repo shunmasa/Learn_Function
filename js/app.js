@@ -745,6 +745,23 @@ function renderLessonList() {
     `;
     if (unlocked) card.addEventListener("click", () => openLesson(lesson.id));
     list.appendChild(card);
+
+    // BEGIN CMCS VIDEO CARDS (optional, ungraded)
+    if (lesson.reviewVideo) {
+      const video = lesson.reviewVideo;
+      const reviewCard = document.createElement("a");
+      reviewCard.className = "lesson-card review-video-card";
+      reviewCard.href = video.url;
+      reviewCard.style.cssText = "display:block;text-decoration:none;position:relative;background:#f4edff;border-color:#c4a7f6;color:#332158;";
+      reviewCard.innerHTML = `
+        <div class="num" style="color:#7543b8">VIDEO ${escapeHtml(video.number)}</div>
+        <h3 style="color:#332158">${escapeHtml(video.title)}</h3>
+        <p style="color:#624f7b">動画レクチャー・${escapeHtml(video.duration)}</p>
+        <span class="status" style="color:#7543b8" aria-hidden="true">▶</span>
+      `;
+      list.appendChild(reviewCard);
+    }
+    // END CMCS VIDEO CARDS
   });
 }
 
@@ -1737,6 +1754,11 @@ $("#reset-btn").addEventListener("click", () => {
 });
 
 $("#next-lesson-btn").addEventListener("click", () => {
+  const activeLesson = getLessons().find((lesson) => lesson.id === currentLessonId);
+  if (activeLesson?.reviewVideo) {
+    window.location.assign(activeLesson.reviewVideo.url);
+    return;
+  }
   const nextId = adjacentLessonId(currentLessonId, 1);
 
   if (nextId !== null) {

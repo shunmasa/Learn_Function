@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1524">
+  <title>VIDEO 01 | CMCS JavaScript</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; font-family: Inter, "Noto Sans JP", system-ui, sans-serif; background: #0c1524; color: #e9f2ff; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, #172944 0%, #0c1524 55%); }
+    a { color: inherit; }
+    header { border-bottom: 1px solid #2c3b52; }
+    .nav { max-width: 1100px; margin: auto; padding: 18px 26px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-size: 15px; letter-spacing: .07em; font-weight: 800; }
+    .back { color: #adcae9; font-size: 14px; text-decoration: none; }
+    main { max-width: 1000px; margin: auto; padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 36px); }
+    .meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; font-size: 14px; color: #b5c6da; }
+    .tag { background: #173a59; border: 1px solid #38648d; color: #b7e1ff; font-weight: 800; letter-spacing: .06em; padding: 5px 10px; border-radius: 6px; }
+    h1 { font-size: clamp(25px, 4vw, 38px); margin: 0 0 12px; line-height: 1.4; }
+    .description { margin: 0 0 24px; color: #c5d3e5; line-height: 1.8; }
+    .player { border-radius: 14px; border: 1px solid #435770; overflow: hidden; background: #000; box-shadow: 0 18px 46px #0005; }
+    video { width: 100%; display: block; aspect-ratio: 16/9; background: #080e17; }
+    .details { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: #a4b8d1; font-size: 13px; margin: 12px 0 24px; }
+    .topics { background: #132135; border: 1px solid #2e435d; border-radius: 12px; padding: 20px; }
+    .topics h2 { margin: 0 0 12px; font-size: 17px; }
+    .topics ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .topics li { background: #1d3048; color: #cfe2f9; padding: 7px 12px; border-radius: 6px; font-size: 14px; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { font-weight: 700; padding: 13px 20px; border-radius: 9px; display: inline-flex; align-items: center; text-decoration: none; border: 1px solid #426080; }
+    .primary { background: #9bd4ff; color: #10243b; border-color: #9bd4ff; }
+    .btn:hover, .back:hover { filter: brightness(1.15); }
+    a:focus-visible, video:focus-visible { outline: 3px solid #a9d8ff; outline-offset: 4px; }
+    @media (max-width: 480px) { footer .btn { width: 100%; justify-content: center; } .nav { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="ナビゲーション">
+      <span class="brand">CMCS / JAVASCRIPT</span>
+      <a class="back" href="learn.html?lang=js">← レッスン一覧</a>
+    </nav>
+  </header>
+  <main>
+    <div class="meta"><span class="tag">VIDEO 01</span><span>LESSON 2 の予習</span></div>
+    <h1>出力・型・文字列</h1>
+    <p class="description">動画を見ながら、コードの実行結果を予想してみましょう。</p>
+    <div class="player">
+      <video controls playsinline preload="metadata" aria-label="JavaScript 復習動画 01">
+        <source src="assets/videos/cmcs-js-01.mp4" type="video/mp4">
+        このブラウザでは動画を再生できません。<a href="assets/videos/cmcs-js-01.mp4">動画を開く</a>
+      </video>
+    </div>
+    <div class="details"><span>2分15秒・音声なし</span><a href="assets/videos/cmcs-js-01.mp4">動画ファイルを開く</a></div>
+    <section class="topics">
+      <h2>学習する内容</h2>
+      <ul><li>console.log()</li><li>データ型</li><li>typeof</li><li>文字列</li></ul>
+    </section>
+    <footer>
+      <a class="btn" href="learn.html?lang=js&amp;lesson=1">← Lesson 1 に戻る</a>
+      <a class="btn primary" href="learn.html?lang=js&amp;lesson=2">Lesson 2 へ進む →</a>
+    </footer>
+  </main>
+</body>
+</html>

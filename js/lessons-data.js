@@ -1,6 +1,7 @@
 const LESSONS_JS = [
   {
     id: 1,
+    reviewVideo: { number: "01", title: "出力・型・文字列", url: "video-01.html", duration: "2分15秒" },
     title: "【レクチャー】プログラミングと JavaScript",
     description: "プログラムとは何か",
     content: "<p><strong>プログラミング</strong>とは、コンピュータにやらせたいことを手順として書き下すことです。その手順が<strong>プログラム</strong>です。</p>\n<p>プログラムは上から下へ順番に実行されます。</p>\n<h3>JavaScript とは</h3>\n<p>Web を動かす言語です。ブラウザに入っているので追加インストールなしで動かせます（参考: <a href=\"https://www.w3schools.com/js/\" target=\"_blank\">W3Schools JavaScript</a>）。</p>\n<ul><li>HTML … 内容</li><li>CSS … 見た目</li><li>JavaScript … 動きと計算</li></ul>\n<p>右のエディターに書いて「実行」→ Console に結果が出ます。</p>\n<div class=\"challenge-box\"><strong>問1</strong> // コメントで「はじめてのプログラム」<br><strong>問2</strong> console.log(\"Hello\");</div>",
@@ -433,6 +434,7 @@ console.log("値段：" + price + "円");`,
 
   {
     id: 306,
+    reviewVideo: { number: "02", title: "const・let・var と代入", url: "video-02.html", duration: "2分04秒" },
     title: "PROJECT 2　ゲームキャラクターカードを作ろう",
     description: "const と + を使ってキャラクター情報を表示する",
     content: `
@@ -528,224 +530,121 @@ console.log("HP：" + hp);`,
   },
 
   {
-    id: 301,
+    id: 312,
     displayNumber: "3-3",
-    title: "【レクチャー】変数（Variables）",
-    description: "スコープ — 変数が「見える範囲」",
-    content: `
-      <div class="challenge-box">
-        <strong>問1</strong> <code>function test() { const a = 1; console.log(a); }</code> を作って呼び出す<br>
-        <strong>問2</strong> 関数の外の <code>console.log(a)</code> を一度試して、ReferenceErrorを確認する
-      </div>
-
-      <section class="js-study-card js-study-card-blue">
-        <div class="js-study-kicker">SCOPE</div>
-        <h3>スコープ — 変数が「見える範囲」</h3>
-        <p>スコープとは、その変数を使える範囲のことです。箱が置いてある「部屋」のようなものです。部屋の外からは、中の箱は見えません。</p>
-      </section>
-
-      <section class="js-study-card">
-        <h3>スコープの種類</h3>
-        <div class="js-scope-list">
-          <div><strong>1. グローバルスコープ</strong><span>一番外側。広い範囲から見える。</span></div>
-          <div><strong>2. 関数スコープ</strong><span>関数の <code>{ }</code> の中で見える。</span></div>
-          <div><strong>3. ブロックスコープ</strong><span><code>if</code> や <code>for</code> の <code>{ }</code> の中で見える。</span></div>
-        </div>
-        <pre><code>const global = "どこからでも見える";
-
-function test() {
-  const local = "関数の中だけ";
-  console.log(global); // OK
-  console.log(local);  // OK
-}
-
-test();
-// console.log(local); // ReferenceError</code></pre>
-      </section>
-
-      <aside class="js-note js-note-good"><strong>内側から外は見える。外から内は見えない。</strong><pre><code>if (true) {
-  const inner = "ブロックの中だけ";
-}
-// console.log(inner); // ReferenceError</code></pre></aside>
-
-      <aside class="js-summary"><strong>まとめ</strong><span>ブロックスコープの変数は、宣言した <code>{ }</code> の内側で使う。</span></aside>
-    `,
-    starterCode: `function test() {
-  const a = 1;
-  console.log(a);
-}
-
-test();
-
-// エラーを確認したい時だけ // を外す
-// console.log(a);
-`,
-    solution: `function test() {
-  const a = 1;
-  console.log(a);
-}
-
-test();
-
-// console.log(a);`,
-    explanation: `<p><strong>解説:</strong> <code>a</code> は関数の中で宣言されているので、関数の外から直接読むことはできません。</p>`,
+    title: "const と let を使おう",
+    description: "変数の宣言・値の変更",
+    content: "<div class=\"challenge-box\">問題1〜3：変数を作り、値を表示してください。数字を直接 console.log に書かず、変数名を使いましょう。</div><section class=\"js-study-card js-study-card-blue\"><h3>変わらない値・変わる値</h3><p><code>const</code> は再代入できません。<code>let</code> は後から値を変更できます。</p><pre><code>const price = 40;\nconsole.log(price);\n\nlet count = 2;\nconsole.log(count);\ncount = 8;\nconsole.log(count);</code></pre></section><section class=\"js-study-card\"><h3>問題1｜定数を作る</h3><ul><li>const で <code>score</code> に 120 を入れる。</li><li>score を表示する。</li></ul><p><strong>出力結果</strong></p><pre><code>120</code></pre></section><section class=\"js-study-card\"><h3>問題2｜レベルを変更する</h3><ul><li>let で <code>level</code> に 12 を入れて表示する。</li><li>18 に変更して、もう一度表示する。</li></ul><p><strong>出力結果</strong></p><pre><code>12\n18</code></pre></section><section class=\"js-study-card\"><h3>問題3｜HPを更新する</h3><ul><li>let で <code>hp</code> を作る。</li><li>150 → 135 → 95 の順に代入し、それぞれ表示する。</li></ul><p><strong>出力結果</strong></p><pre><code>150\n135\n95</code></pre></section>",
+    starterCode: "// 問題1：score を作って表示する\n\n// 問題2：level を作って更新する\n\n// 問題3：hp を作って2回更新する\n",
+    solution: "const score = 120;\nconsole.log(score);\n\nlet level = 12;\nconsole.log(level);\nlevel = 18;\nconsole.log(level);\n\nlet hp = 150;\nconsole.log(hp);\nhp = 135;\nconsole.log(hp);\nhp = 95;\nconsole.log(hp);",
+    explanation: "<p>const は値を固定したいとき、let は値を変更するときに使います。再代入では let を付けません。</p>",
     tests: [
-      { description: "問1: test関数の中で a = 1 を出力", run: function(code) { var values=[]; var old=console.log; console.log=function(v){values.push(v);}; try{new Function(code)();}catch(e){} console.log=old; return values.indexOf(1)!==-1; } },
-      { description: "問1: 関数内で const a = 1 を宣言", run: function(code) { return /function\s+test\s*\([^)]*\)\s*\{[\s\S]*?const\s+a\s*=\s*1\s*;?[\s\S]*?\}/.test(code); } }
+      { description: "問題1：const で宣言して score を表示", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!["\\bconst\\s+score\\s*=\\s*120\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*score\\s*\\)"].every(function(pattern) { return new RegExp(pattern).test(clean); })) return false; var rows = []; try { new Function("console", code)({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return JSON.stringify(rows.slice(0,1)) === "[[120]]"; } },
+      { description: "問題2：let で宣言、再代入して2回表示", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!["\\blet\\s+level\\s*=\\s*12\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*level\\s*\\)[\\s\\S]*?(?:^|[;\\n])\\s*level\\s*=\\s*18\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*level\\s*\\)"].every(function(pattern) { return new RegExp(pattern).test(clean); })) return false; var rows = []; try { new Function("console", code)({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return JSON.stringify(rows.slice(1,3)) === "[[12],[18]]"; } },
+      { description: "問題3：HPを2回更新して3回表示", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!["\\blet\\s+hp\\s*=\\s*150\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*hp\\s*\\)[\\s\\S]*?(?:^|[;\\n])\\s*hp\\s*=\\s*135\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*hp\\s*\\)[\\s\\S]*?(?:^|[;\\n])\\s*hp\\s*=\\s*95\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*hp\\s*\\)"].every(function(pattern) { return new RegExp(pattern).test(clean); })) return false; var rows = []; try { new Function("console", code)({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return JSON.stringify(rows.slice(3,6)) === "[[150],[135],[95]]"; } },
+      { description: "指定された出力回数・実行エラーなし", run: function(code) { var rows = []; try { new Function("console", code)({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return rows.length === 6 && rows.every(function(row) { return row.length === 1; }); } }
     ],
-    hints: ["a は test() の中に置く", "判定するときは関数の外の console.log(a) をコメントに戻す"]
+    hints: ["変数名を console.log() のかっこ内に入れましょう。"]
   },
-
   {
-    id: 302,
+    id: 313,
     displayNumber: "3-4",
-    title: "【レクチャー】変数（Variables）",
-    description: "var — 古い宣言方法（使わない理由を知る）",
-    content: `
-      <div class="challenge-box"><strong>問1</strong> <code>var a = 1</code> を宣言して log<br><strong>問2</strong> <code>if (true) { var x = 10; }</code> のあと、外で <code>console.log(x)</code> して結果を確認</div>
-
-      <section class="js-study-card js-study-card-blue"><div class="js-study-kicker">VAR</div><h3>var — 古い宣言方法</h3><p><code>var</code> は2015年（ES6）より前から使われている宣言方法です。今でも動きますが、新しいコードでは基本的に使いません。</p><pre><code>var name = "Masa";
-console.log(name);</code></pre></section>
-
-      <aside class="js-note js-note-warning"><strong>なぜ使わないのか ① スコープが広すぎる</strong><pre><code>if (true) {
-  var x = 10;
-}
-console.log(x); // 10</code></pre><p><code>var</code> はブロック <code>{ }</code> を無視して関数スコープになります。</p></aside>
-
-      <section class="js-study-card"><h3>ほかにも注意点</h3><ol class="js-rule-list"><li>同じ名前で何度でも宣言できるので、ミスに気づきにくい。</li><li>巻き上げ（hoisting）により、宣言より上で触ると <code>undefined</code> になることがある。</li><li><code>for</code> の <code>var i</code> がループの外まで見えることがある。</li></ol></section>
-      <aside class="js-summary js-summary-red"><strong>まとめ</strong><span><code>var</code> は「読めればOK」。新しいコードでは自分から使わない。</span></aside>
-    `,
-    starterCode: `// 問1
-var a = 1;
-console.log(a);
-
-// 問2
-if (true) {
-  var x = 10;
-}
-console.log(x);
-`,
-    solution: `var a = 1;
-console.log(a);
-
-if (true) {
-  var x = 10;
-}
-console.log(x);`,
-    explanation: `<p><strong>解説:</strong> <code>var</code> はブロックを無視するため、<code>if</code> の外からも <code>x</code> を読めます。これが新しいコードで避ける理由の1つです。</p>`,
+    title: "間違ったコードを直そう",
+    description: "再代入・再宣言・var",
+    content: "<div class=\"challenge-box\">問題4と5は間違ったコードを修正します。エラーになる行は最初からコメントにしてあります。直してからコメントを外しましょう。問題6は var を使って書いてください。</div><section class=\"js-study-card js-study-card-blue\"><h3>代入と再宣言</h3><p><code>=</code> は右側の値を左側の変数に入れる命令です。同じ範囲で let を2回宣言するとエラーになります。</p><pre><code>let point = 20;\npoint = 30;\nconsole.log(point); // 30</code></pre><p>var は同じ名前で再宣言できます。古いコードを読むために覚えておきましょう。</p><pre><code>var count = 3;\nvar count = 8;\nconsole.log(count); // 8</code></pre></section><section class=\"js-study-card\"><h3>問題4｜let の再宣言を修正</h3><ul><li>最初の <code>let score = 55</code> は残す。</li><li>コメントになっている2行目を、再宣言ではなく再代入に直して実行できるようにする。</li><li>score を表示する。</li></ul><p><strong>出力結果</strong></p><pre><code>75</code></pre></section><section class=\"js-study-card\"><h3>問題5｜const のエラーを修正</h3><ul><li>x を変更できる宣言方法に直す。</li><li>コメントになっている行を実行できるようにして、42 から 64 に再代入する。</li><li>x を表示する。</li></ul><p><strong>出力結果</strong></p><pre><code>64</code></pre></section><section class=\"js-study-card\"><h3>問題6｜var の特徴を試そう</h3><ul><li>var で <code>level</code> に 4 を入れる。</li><li>同じ名前を var で再宣言して 7 を入れ、表示する。</li><li>再代入で 9 に変えて、もう一度表示する。</li></ul><p><strong>出力結果</strong></p><pre><code>7\n9</code></pre></section>",
+    starterCode: "// 問題4：2回目の宣言を修正\nlet score = 55;\n// let score = 75;\nconsole.log(score);\n\n// 問題5：宣言方法を修正\nconst x = 42;\n// x = 64;\nconsole.log(x);\n\n// 問題6：var の再宣言と再代入を書こう\n",
+    solution: "let score = 55;\nscore = 75;\nconsole.log(score);\n\nlet x = 42;\nx = 64;\nconsole.log(x);\n\nvar level = 4;\nvar level = 7;\nconsole.log(level);\nlevel = 9;\nconsole.log(level);",
+    explanation: "<p>const の再代入はできず、let の同じ範囲での再宣言もできません。var はこのような通常の宣言では再宣言が可能ですが、新しいコードでは const と let を使いましょう。</p>",
     tests: [
-      { description: "問1: var a = 1 がある", run: function(code) { return /\bvar\s+a\s*=\s*1\s*;?/.test(code); } },
-      { description: "問2: ifの外から x = 10 を読める", run: function(code) { try { var fn=new Function(code+"; return x;"); return fn()===10; } catch(e){ return false; } } }
+      { description: "問題4：let の再宣言を再代入に修正", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!["\\blet\\s+score\\s*=\\s*55\\b[\\s\\S]*?(?:^|[;\\n])\\s*score\\s*=\\s*75\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*score\\s*\\)"].every(function(pattern) { return new RegExp(pattern).test(clean); })) return false; var rows = []; try { new Function("console", code)({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return JSON.stringify(rows.slice(0,1)) === "[[75]]"; } },
+      { description: "問題5：let に直して64へ再代入", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!["\\blet\\s+x\\s*=\\s*42\\b[\\s\\S]*?(?:^|[;\\n])\\s*x\\s*=\\s*64\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*x\\s*\\)"].every(function(pattern) { return new RegExp(pattern).test(clean); })) return false; var rows = []; try { new Function("console", code)({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return JSON.stringify(rows.slice(1,2)) === "[[64]]"; } },
+      { description: "問題6：var で再宣言・再代入して表示", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!["\\bvar\\s+level\\s*=\\s*4\\b[\\s\\S]*?\\bvar\\s+level\\s*=\\s*7\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*level\\s*\\)[\\s\\S]*?(?:^|[;\\n])\\s*level\\s*=\\s*9\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*level\\s*\\)"].every(function(pattern) { return new RegExp(pattern).test(clean); })) return false; var rows = []; try { new Function("console", code)({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return JSON.stringify(rows.slice(2,4)) === "[[7],[9]]"; } },
+      { description: "指定された出力回数・実行エラーなし", run: function(code) { var rows = []; try { new Function("console", code)({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return rows.length === 4 && rows.every(function(row) { return row.length === 1; }); } }
     ],
-    hints: ["var x は if の中に書く", "var では if の外でも x が見えてしまうことを確認する"]
+    hints: ["値が変わる変数では let を使えます。", "同じ変数へ再代入するときは宣言キーワードを付けません。"]
   },
-
   {
-    id: 303,
+    id: 314,
     displayNumber: "3-5",
-    title: "【レクチャー】変数（Variables）",
-    description: "let — あとから変えられる変数",
-    content: `
-      <div class="challenge-box"><strong>問1</strong> <code>let n = 1</code> のあと <code>n = 2</code> にして log<br><strong>問2</strong> <code>if (true) { let y = 10; }</code> の外で <code>console.log(y)</code> を試し、エラーを確認</div>
-
-      <section class="js-study-card js-study-card-blue"><div class="js-study-kicker">LET</div><h3>let — あとから変えられる変数</h3><pre><code>let count = 0;
-count = 1;   // OK</code></pre><p><code>let</code> は、あとから値を変える必要があるときに使います。</p></section>
-
-      <aside class="js-note js-note-good"><strong>let はブロックスコープ</strong><pre><code>if (true) {
-  let y = 10;
-}
-// console.log(y); // ReferenceError</code></pre><p><code>{ }</code> の外からは <code>y</code> を使えません。</p></aside>
-
-      <section class="js-study-card"><h3>使いどころ</h3><p>本当に値が変わるときだけ使います。たとえばカウンターやループ変数です。</p></section>
-      <aside class="js-note js-note-warning"><strong>エラーを確認するとき</strong><p><code>console.log(y)</code> のコメントを一度外してReferenceErrorを確認できます。判定前にはコメントへ戻してください。</p></aside>
-      <aside class="js-summary"><strong>まとめ</strong><span>値をあとから変える必要があるときだけ <code>let</code>。</span></aside>
-    `,
-    starterCode: `// 問1
-let n = 1;
-n = 2;
-console.log(n);
-
-// 問2
-if (true) {
-  let y = 10;
-}
-
-// エラーを確認したい時だけ // を外す
-// console.log(y);
-`,
-    solution: `let n = 1;
-n = 2;
-console.log(n);
-
-if (true) {
-  let y = 10;
-}
-
-// console.log(y);`,
-    explanation: `<p><strong>解説:</strong> <code>let</code> は再代入できますが、ブロックスコープなので <code>{ }</code> の外へは漏れません。</p>`,
+    title: "const と let を使い分けよう",
+    description: "学校・買い物の情報を変数で管理",
+    content: "<div class=\"challenge-box\">問題7と8：値が変わるかどうかを考え、const と let を自分で使い分けてください。選択肢ではなく、JavaScriptのコードを書きます。</div><section class=\"js-study-card js-study-card-blue\"><h3>見本｜動物園の情報</h3><p>名前は変わらず、来場者数は増えるので、それぞれに適した宣言方法を使います。</p><pre><code>const zoo = &quot;青空動物園&quot;;\nlet visitors = 23;\nconsole.log(zoo);\nconsole.log(visitors);\nvisitors = 48;\nconsole.log(visitors);</code></pre></section><section class=\"js-study-card\"><h3>問題7｜学校の情報</h3><ul><li><code>schoolName</code>：学校名「CMCS」（固定）</li><li><code>days</code>：一週間の日数 7（固定）</li><li><code>students</code>：生徒数 18（変わる）</li><li>上の順に3つの変数を表示する。</li><li>students を 24 に更新して、もう一度表示する。</li></ul><p><strong>出力結果</strong></p><pre><code>CMCS\n7\n18\n24</code></pre></section><section class=\"js-study-card\"><h3>問題8｜お店の在庫を管理</h3><ul><li>商品の名前 <code>item</code> に「ノート」を入れる（固定）。</li><li>在庫数 <code>stock</code> に 45 を入れる（変わる）。</li><li>item、stock の順に表示する。</li><li>商品が売れたので stock を 31 に更新して表示する。</li></ul><p><strong>出力結果</strong></p><pre><code>ノート\n45\n31</code></pre></section>",
+    starterCode: "// 問題7：学校の情報\n\n// 問題8：お店の在庫\n",
+    solution: "const schoolName = \"CMCS\";\nconst days = 7;\nlet students = 18;\nconsole.log(schoolName);\nconsole.log(days);\nconsole.log(students);\nstudents = 24;\nconsole.log(students);\n\nconst item = \"ノート\";\nlet stock = 45;\nconsole.log(item);\nconsole.log(stock);\nstock = 31;\nconsole.log(stock);",
+    explanation: "<p>固定の情報は const、更新する情報は let で宣言します。値を表示するときは変数名を使いましょう。</p>",
     tests: [
-      { description: "問1: n を 1 から 2 に変更", run: function(code) { try { var fn=new Function(code+"; return n;"); return fn()===2; } catch(e){ return false; } } },
-      { description: "問2: ifの中で let y = 10 を宣言", run: function(code) { return /if\s*\(\s*true\s*\)\s*\{[\s\S]*?let\s+y\s*=\s*10\s*;?[\s\S]*?\}/.test(code); } }
+      { description: "問題7：固定情報をconst、生徒数をletで宣言・更新", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!["\\bconst\\s+schoolName\\s*=\\s*[\"']CMCS[\"'][\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*schoolName\\s*\\)", "\\bconst\\s+days\\s*=\\s*7\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*days\\s*\\)", "\\blet\\s+students\\s*=\\s*18\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*students\\s*\\)[\\s\\S]*?(?:^|[;\\n])\\s*students\\s*=\\s*24\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*students\\s*\\)"].every(function(pattern) { return new RegExp(pattern).test(clean); })) return false; var rows = []; try { new Function("console", code)({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return JSON.stringify(rows.slice(0,4)) === "[[\"CMCS\"],[7],[18],[24]]"; } },
+      { description: "問題8：商品情報と変化する在庫を正しく宣言・更新", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!["\\bconst\\s+item\\s*=\\s*[\"']ノート[\"'][\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*item\\s*\\)", "\\blet\\s+stock\\s*=\\s*45\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*stock\\s*\\)[\\s\\S]*?(?:^|[;\\n])\\s*stock\\s*=\\s*31\\b[\\s\\S]*?console\\s*\\.\\s*log\\s*\\(\\s*stock\\s*\\)"].every(function(pattern) { return new RegExp(pattern).test(clean); })) return false; var rows = []; try { new Function("console", code)({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return JSON.stringify(rows.slice(4,7)) === "[[\"ノート\"],[45],[31]]"; } },
+      { description: "指定された出力回数・実行エラーなし", run: function(code) { var rows = []; try { new Function("console", code)({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return rows.length === 7 && rows.every(function(row) { return row.length === 1; }); } }
     ],
-    hints: ["let n = 1; のあと n = 2;", "y は if の中だけで使う"]
+    hints: ["固定される情報と変更される情報を分けて考えよう。"]
   },
-
   {
-    id: 304,
+    id: 310,
+    reviewVideo: { number: "03", title: "ブロックとスコープ", url: "video-03.html", duration: "2分04秒" },
     displayNumber: "3-6",
-    title: "【レクチャー】変数（Variables）",
-    description: "const — 基本はこれ",
-    content: `
-      <div class="challenge-box"><strong>問1</strong> <code>const appName = "LearnFP"</code> を宣言して log<br><strong>問2</strong> <code>appName = "X"</code> を一度試して、再代入エラーを確認</div>
-
-      <section class="js-study-card js-study-card-blue"><div class="js-study-kicker">CONST</div><h3>const — 基本はこれ</h3><pre><code>const price = 100;
-// price = 200; // TypeError</code></pre><p><code>const</code> は、あとから別の値を入れ直せない変数です。</p></section>
-
-      <aside class="js-note js-note-good"><strong>const もブロックスコープ</strong><p><code>let</code> と同じように、宣言した <code>{ }</code> の範囲を守ります。違いは「再代入できない」ことです。</p></aside>
-      <section class="js-study-card"><h3>迷ったら const</h3><p>最初は <code>const</code> を使い、あとで値を変える必要があると分かったときだけ <code>let</code> を使うと安全です。</p></section>
-      <aside class="js-note js-note-warning"><strong>再代入エラーを確認するとき</strong><p><code>appName = "X"</code> のコメントを一度外して実行するとエラーを確認できます。判定前にはコメントへ戻してください。</p></aside>
-      <aside class="js-summary"><strong>まとめ</strong><span>基本は <code>const</code>。値を変える必要があるときだけ <code>let</code>。</span></aside>
-    `,
-    starterCode: `// 問1
-const appName = "LearnFP";
-console.log(appName);
-
-// 問2: エラーを確認したい時だけ // を外す
-// appName = "X";
-`,
-    solution: `const appName = "LearnFP";
-console.log(appName);
-
-// appName = "X";`,
-    explanation: `<p><strong>解説:</strong> <code>const</code> は同じ変数へ別の値を再代入できません。新しいコードでは、まず <code>const</code> を選ぶのが基本です。</p>`,
+    title: "スコアを更新しよう",
+    description: "let と console.log の練習",
+    content: "<div class=\"challenge-box\">問題9：<code>let score</code> を作り、次の3つのスコアを順番に代入して、それぞれ <code>console.log(score)</code> で表示してください。</div><section class=\"js-study-card js-study-card-blue\"><h3>スコアの変化</h3><table style=\"width:100%;border-collapse:collapse;text-align:left\"><thead><tr><th style=\"padding:8px;border-bottom:1px solid #64748b\">スタート</th><th style=\"padding:8px;border-bottom:1px solid #64748b\">ステージ1</th><th style=\"padding:8px;border-bottom:1px solid #64748b\">ステージ2</th></tr></thead><tbody><tr><td style=\"padding:8px;border-bottom:1px solid #475569\"><strong>15</strong></td><td style=\"padding:8px;border-bottom:1px solid #475569\"><strong>125</strong></td><td style=\"padding:8px;border-bottom:1px solid #475569\"><strong>275</strong></td></tr></tbody></table></section><section class=\"js-study-card\"><h3>見本｜ゲームのHP</h3><pre><code>let hp = 50;\nconsole.log(hp);\n\nhp = 35;\nconsole.log(hp);</code></pre></section>",
+    starterCode: "// スタート\n\n// ステージ1\n\n// ステージ2\n",
+    solution: "let score = 15;\nconsole.log(score);\n\nscore = 125;\nconsole.log(score);\n\nscore = 275;\nconsole.log(score);",
+    explanation: "<p>let で宣言するのは最初の1回だけです。2回目以降は値を代入して表示します。</p>",
     tests: [
-      { description: "問1: const appName = LearnFP", run: function(code) { try { var fn=new Function(code+"; return appName;"); return fn()==="LearnFP"; } catch(e){ return false; } } },
-      { description: "問1: appName を出力", run: function(code) { var values=[]; var old=console.log; console.log=function(v){values.push(String(v));}; try{new Function(code)();}catch(e){} console.log=old; return values.indexOf("LearnFP")!==-1; } }
+      { description: "let score を15で宣言", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); return /\blet\s+score\s*=\s*15\b/.test(clean); } },
+      { description: "125・275へ順番に再代入", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); return /(?:^|[;\n])\s*score\s*=\s*125\b[\s\S]*?(?:^|[;\n])\s*score\s*=\s*275\b/.test(clean); } },
+      { description: "変数 score を3回表示", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); return (clean.match(/console\s*\.\s*log\s*\(\s*score\s*\)/g) || []).length === 3; } },
+      { description: "15、125、275を順に出力", run: function(code) { var result = []; try { new Function("console", code)({log: function() { result.push(Array.from(arguments)); }}); } catch (e) { return false; } return result !== null && JSON.stringify(result.slice(0,3)) === "[[15],[125],[275]]"; } },
+      { description: "指定された回数の出力・エラーなし", run: function(code) { var result = []; try { new Function("console", code)({log: function() { result.push(Array.from(arguments)); }}); } catch (e) { return false; } return result.length === 3 && result.every(function(row) { return row.length > 0 && row.every(function(value) { return value !== ""; }); }); } }
     ],
-    hints: [`const appName = "LearnFP";`, "再代入の行はエラー確認後、判定前にコメントへ戻す"]
+    hints: ["let を付けるのは最初の宣言だけです。"]
   },
-
   {
-    id: 4,
-    title: "【レクチャー】データ型",
-    description: "string / number / boolean",
-    content: "<p>値には型があります（W3Schools: Data Types）。</p>\n<pre>typeof \"hello\"; // \"string\"\ntypeof 42;      // \"number\"（整数も小数も同じ）\ntypeof true;    // \"boolean\"</pre>\n<p>独立した「整数型」はありません。</p>\n<div class=\"bad-example\"><strong>注意</strong><pre>\"5\" + 1 // \"51\"（連結）</pre></div>\n<div class=\"challenge-box\"><strong>問1</strong> msg に文字列、num に数値<br><strong>問2</strong> typeof を log</div>",
-    starterCode: "const msg = \"hi\";\nconst num = 10;\n// typeof を log\n",
-    solution: "const msg = \"hi\";\nconst num = 10;\nconsole.log(typeof msg);\nconsole.log(typeof num);\n",
-    explanation: "<p><strong>解説</strong></p><p>typeof は型名の文字列を返します。</p>",
+    id: 315,
+    displayNumber: "4-1",
+    title: "ブロックとスコープ",
+    description: "外側・内側で変数を使おう",
+    content: "<div class=\"challenge-box\">波かっこ <code>{ }</code> の内側と外側で、変数が使える場所を確認しましょう。</div><section class=\"js-study-card js-study-card-blue\"><h3>見本｜外側の変数とブロック</h3><p>ブロックは波かっこで囲んだ範囲です。スコープは変数を使える範囲です。外側の変数は内側からも使えます。</p><pre><code>const price = 65;\n{\n  console.log(price);\n}\nconsole.log(price);\n// 65, 65</code></pre></section><section class=\"js-study-card js-study-card-blue\"><h3>見本｜let と const のブロックスコープ</h3><p>ブロック内で宣言した let・const は、外側では使えません。</p><pre><code>{\n  let count = 27;\n  console.log(count);\n}\n// console.log(count); // ReferenceError</code></pre></section><section class=\"js-study-card\"><h3>問1｜外側から内側へ</h3><ul><li>最初から用意されている <code>const coins = 36</code> とブロックを残す。</li><li>ブロック内とブロック外の両方で、coins を表示する。</li></ul><p><strong>出力結果</strong></p><pre><code>36\n36</code></pre></section><section class=\"js-study-card\"><h3>問2｜let を使える場所</h3><ul><li>ブロック内の <code>let hp = 84</code> を残す。</li><li>コメントになっている表示をブロックの中へ移動し、実行できるようにする。</li></ul><p><strong>出力結果</strong></p><pre><code>84</code></pre></section>",
+    starterCode: "// 問1：外側の coins を2回表示\nconst coins = 36;\n{\n  // ブロックの内側で表示\n}\n// ブロックの外側で表示\n\n// 問2：hp の表示をブロック内へ移動\n{\n  let hp = 84;\n}\n// console.log(hp);\n",
+    solution: "const coins = 36;\n{\n  console.log(coins);\n}\nconsole.log(coins);\n\n{\n  let hp = 84;\n  console.log(hp);\n}\n",
+    explanation: "<p>内側から外側の変数は参照できます。ブロック内の let・const を外から参照すると ReferenceError になります。</p>",
     tests: [
-      {
-        description: "問1: 型",
-        run: function(code) {var fn = new Function(code + "; return typeof msg === \"string\" && typeof num === \"number\";"); return fn() === true;
-        }
-      },
-      {
-        description: "問2: log",
-        run: function(code) {var n=0; var o=console.log; console.log=function(){n++;}; try{new Function(code)();}catch(e){} console.log=o; return n>=1;
-        }
-      }
+      { description: "問1：外側の const を内側と外側で表示", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!new RegExp("\\bconst\\b\\s*\\bcoins\\b\\s*=\\s*\\b36\\b\\s*;?\\s*\\{\\s*\\bconsole\\b\\s*\\.\\s*\\blog\\b\\s*\\(\\s*\\bcoins\\b\\s*\\)\\s*;?\\s*\\}\\s*\\bconsole\\b\\s*\\.\\s*\\blog\\b\\s*\\(\\s*\\bcoins\\b\\s*\\)\\s*;?").test(clean)) return false; var rows = []; try { var result = new Function("console", code + "\n; return (coins === 36);")({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } if (result !== true) return false; return JSON.stringify(rows.slice(0,2)) === "[[36],[36]]"; } },
+      { description: "問2：let をブロック内で宣言・表示", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!new RegExp("\\{\\s*\\blet\\b\\s*\\bhp\\b\\s*=\\s*\\b84\\b\\s*;?\\s*\\bconsole\\b\\s*\\.\\s*\\blog\\b\\s*\\(\\s*\\bhp\\b\\s*\\)\\s*;?\\s*\\}").test(clean)) return false; var rows = []; try { var result = new Function("console", code + "\n; return (typeof hp === \"undefined\");")({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } if (result !== true) return false; return JSON.stringify(rows.slice(2,3)) === "[[84]]"; } },
+      { description: "全問：指定の順序・出力回数・実行エラーなし", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); var rows = []; try { var result = new Function("console", code + "")({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return JSON.stringify(rows) === "[[36],[36],[84]]"; } }
     ],
-    hints: ["const msg = \"hi\";", "console.log(typeof msg);"]
+    hints: ["console.log(変数名) を、変数が使える範囲に書きましょう。"]
+  },
+  {
+    id: 316,
+    displayNumber: "4-2",
+    title: "var のスコープ",
+    description: "ブロックと関数での違い",
+    content: "<div class=\"challenge-box\">var は通常のブロックの外でも使えますが、関数の内側で宣言すると関数の外では使えません。</div><section class=\"js-study-card js-study-card-blue\"><h3>見本｜var と通常のブロック</h3><pre><code>{\n  var point = 57;\n  console.log(point);\n}\nconsole.log(point);\n// 57, 57</code></pre></section><section class=\"js-study-card js-study-card-blue\"><h3>見本｜var と関数</h3><p><code>function</code> は処理をまとめる方法です。関数名の後ろに <code>()</code> を付けると実行できます。今回は関数の中にある変数の範囲だけを確認します。</p><pre><code>function start() {\n  var item = 24;\n  console.log(item);\n}\nstart();\n// console.log(item); // ReferenceError</code></pre></section><section class=\"js-study-card\"><h3>問1｜var をブロックの外でも表示</h3><ul><li>最初から用意されているブロックと <code>var score = 47</code> を残す。</li><li>内側と外側の両方で score を表示する。</li></ul><p><strong>出力結果</strong></p><pre><code>47\n47</code></pre></section><section class=\"js-study-card\"><h3>問2｜関数内の var</h3><ul><li>用意された play 関数と <code>var bonus = 93</code> を残す。</li><li>bonus の表示を関数の中へ移動する。</li><li><code>play()</code> で関数を実行する。</li></ul><p><strong>出力結果</strong></p><pre><code>93</code></pre></section>",
+    starterCode: "// 問1：var をブロックの内側と外側で表示\n{\n  var score = 47;\n  // ブロックの内側で表示\n}\n// ブロックの外側で表示\n\n// 問2：bonus の表示を関数内へ移動\nfunction play() {\n  var bonus = 93;\n}\nplay();\n// console.log(bonus);\n",
+    solution: "{\n  var score = 47;\n  console.log(score);\n}\nconsole.log(score);\n\nfunction play() {\n  var bonus = 93;\n  console.log(bonus);\n}\nplay();\n",
+    explanation: "<p>var は通常のブロックでは範囲が限定されませんが、関数内では関数スコープになります。新しいコードでは基本的に const と let を使います。</p>",
+    tests: [
+      { description: "問1：var をブロック内外で表示", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!new RegExp("\\{\\s*\\bvar\\b\\s*\\bscore\\b\\s*=\\s*\\b47\\b\\s*;?\\s*\\bconsole\\b\\s*\\.\\s*\\blog\\b\\s*\\(\\s*\\bscore\\b\\s*\\)\\s*;?\\s*\\}\\s*\\bconsole\\b\\s*\\.\\s*\\blog\\b\\s*\\(\\s*\\bscore\\b\\s*\\)\\s*;?").test(clean)) return false; var rows = []; try { var result = new Function("console", code + "\n; return (score === 47);")({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } if (result !== true) return false; return JSON.stringify(rows.slice(0,2)) === "[[47],[47]]"; } },
+      { description: "問2：関数内の var を関数内で表示", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!new RegExp("\\bfunction\\b\\s*\\bplay\\b\\s*\\(\\s*\\)\\s*\\{\\s*\\bvar\\b\\s*\\bbonus\\b\\s*=\\s*\\b93\\b\\s*;?\\s*\\bconsole\\b\\s*\\.\\s*\\blog\\b\\s*\\(\\s*\\bbonus\\b\\s*\\)\\s*;?\\s*\\}\\s*\\bplay\\b\\s*\\(\\s*\\)\\s*;?").test(clean)) return false; var rows = []; try { var result = new Function("console", code + "\n; return (typeof bonus === \"undefined\");")({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } if (result !== true) return false; return JSON.stringify(rows.slice(2,3)) === "[[93]]"; } },
+      { description: "全問：指定の順序・出力回数・実行エラーなし", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); var rows = []; try { var result = new Function("console", code + "")({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return JSON.stringify(rows) === "[[47],[47],[93]]"; } }
+    ],
+    hints: ["通常のブロックと関数では、var を使える範囲が異なります。"]
+  },
+  {
+    id: 317,
+    displayNumber: "4-3",
+    title: "再代入と同じ名前の変数",
+    description: "内側と外側の値の違い",
+    content: "<div class=\"challenge-box\">ブロックの中で再代入する場合と、同じ名前の変数を新しく宣言する場合を比較しましょう。</div><section class=\"js-study-card js-study-card-blue\"><h3>見本｜外側の変数を更新</h3><p>内側で let を付けない場合、外側の変数に再代入します。</p><pre><code>let count = 54;\n{\n  count = 77;\n}\nconsole.log(count); // 77</code></pre></section><section class=\"js-study-card js-study-card-blue\"><h3>見本｜同じ名前の別の変数</h3><p>内側で let を付けて宣言すると別の変数になります。内側では内側の変数が優先され、外側の値は変わりません。</p><pre><code>let point = 39;\n{\n  let point = 66;\n  console.log(point); // 66\n}\nconsole.log(point); // 39</code></pre></section><section class=\"js-study-card\"><h3>問1｜外側のHPを更新</h3><ul><li>外側の <code>let hp = 135</code> を残す。</li><li>ブロック内で hp を 89 に再代入する（let を付けない）。</li><li>内側と外側で hp を表示する。</li></ul><p><strong>出力結果</strong></p><pre><code>89\n89</code></pre></section><section class=\"js-study-card\"><h3>問2｜内側に別の score を作る</h3><ul><li>外側の <code>let score = 62</code> を残す。</li><li>内側に同じ名前で <code>let score</code> を宣言し、148 を入れる。</li><li>内側と外側で score を表示する。</li></ul><p><strong>出力結果</strong></p><pre><code>148\n62</code></pre></section>",
+    starterCode: "// 問1：外側の hp を更新\nlet hp = 135;\n{\n  // 再代入と表示\n}\n// 外側で表示\n\n// 問2：内側に新しい score を宣言\nlet score = 62;\n{\n  // 宣言と表示\n}\n// 外側で表示\n",
+    solution: "let hp = 135;\n{\n  hp = 89;\n  console.log(hp);\n}\nconsole.log(hp);\n\nlet score = 62;\n{\n  let score = 148;\n  console.log(score);\n}\nconsole.log(score);\n",
+    explanation: "<p>再代入は外側の変数を更新します。内側の let 宣言は同じ名前でも別の変数を作るため、外側の値は変わりません。</p>",
+    tests: [
+      { description: "問1：外側 hp を再代入し内外で表示", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!new RegExp("\\blet\\b\\s*\\bhp\\b\\s*=\\s*\\b135\\b\\s*;?\\s*\\{\\s*\\bhp\\b\\s*=\\s*\\b89\\b\\s*;?\\s*\\bconsole\\b\\s*\\.\\s*\\blog\\b\\s*\\(\\s*\\bhp\\b\\s*\\)\\s*;?\\s*\\}\\s*\\bconsole\\b\\s*\\.\\s*\\blog\\b\\s*\\(\\s*\\bhp\\b\\s*\\)\\s*;?").test(clean)) return false; var rows = []; try { var result = new Function("console", code + "\n; return (hp === 89);")({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } if (result !== true) return false; return JSON.stringify(rows.slice(0,2)) === "[[89],[89]]"; } },
+      { description: "問2：別のブロックスコープの score を宣言・表示", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); if (!new RegExp("\\blet\\b\\s*\\bscore\\b\\s*=\\s*\\b62\\b\\s*;?\\s*\\{\\s*\\blet\\b\\s*\\bscore\\b\\s*=\\s*\\b148\\b\\s*;?\\s*\\bconsole\\b\\s*\\.\\s*\\blog\\b\\s*\\(\\s*\\bscore\\b\\s*\\)\\s*;?\\s*\\}\\s*\\bconsole\\b\\s*\\.\\s*\\blog\\b\\s*\\(\\s*\\bscore\\b\\s*\\)\\s*;?").test(clean)) return false; var rows = []; try { var result = new Function("console", code + "\n; return (score === 62);")({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } if (result !== true) return false; return JSON.stringify(rows.slice(2,4)) === "[[148],[62]]"; } },
+      { description: "全問：指定の順序・出力回数・実行エラーなし", run: function(code) { var clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, ""); var rows = []; try { var result = new Function("console", code + "")({log: function() { rows.push(Array.from(arguments)); }}); } catch (e) { return false; } return JSON.stringify(rows) === "[[89],[89],[148],[62]]"; } }
+    ],
+    hints: ["問1は再代入、問2はブロック内の新しい宣言です。"]
   },
   {
     id: 5,
@@ -1186,3 +1085,4 @@ console.log(appName);
     hints: ["return arr.includes(value);", "return arr.slice(0, 2);"]
   }
 ];
+

@@ -406,6 +406,9 @@ function lessonUnlocked(id, completed) {
 
 
 function landingLessonLabel(lang, lessonId) {
+  // CMCS JS PROJECT LABELS
+  if (lang === "js" && Number(lessonId) === 305) return "PROJECT 1";
+  if (lang === "js" && Number(lessonId) === 306) return "PROJECT 2";
   if (lang === "html" && Number(lessonId) === 6) return "PROJECT 1";
   if (lang === "html" && Number(lessonId) === 25) return "PROJECT 2";
 
@@ -449,6 +452,26 @@ function renderLandingLessons() {
       window.location.href = route;
     });
     list.appendChild(card);
+
+    // BEGIN CMCS LANDING VIDEO CARDS (optional, ungraded)
+    if (landingLang === 'js' && lesson.reviewVideo) {
+      const video = lesson.reviewVideo;
+      const reviewCard = document.createElement('button');
+      reviewCard.type = 'button';
+      reviewCard.className = 'landing-lesson-card landing-review-video-card';
+      reviewCard.dataset.videoNumber = video.number;
+      reviewCard.style.cssText = 'background:#f4edff;border:1px solid #c4a7f6;color:#332158;text-align:left;';
+      reviewCard.innerHTML = `
+        <span class="lesson-number" style="color:#7543b8">VIDEO ${escapeLandingHtml(video.number)}</span>
+        <strong style="color:#332158">${escapeLandingHtml(video.title)}</strong>
+        <span class="lesson-description" style="color:#624f7b">動画レクチャー・${escapeLandingHtml(video.duration)}</span>
+        <span class="lesson-card-status" style="color:#7543b8">▶ 動画を見る →</span>`;
+      reviewCard.addEventListener('click', () => {
+        window.location.href = video.url;
+      });
+      list.appendChild(reviewCard);
+    }
+    // END CMCS LANDING VIDEO CARDS
   });
 }
 
